@@ -58,6 +58,33 @@ function displayAnime(data) {
         animeGrid.innerHTML += card;
     })};
 
-displayAnime(data);
+
+let currentPage = 0;
+const itemsPerPage = 3;
+
+displayAnime(data.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage));
+
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+
+nextBtn.addEventListener('click', () => {
+    if ((currentPage + 1) * itemsPerPage < data.length) {
+        currentPage++;
+        displayAnime(data.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage));
+    }
+
+});
+prevBtn.addEventListener('click', () => {
+    if (currentPage > 0) {
+        currentPage--;
+        displayAnime(data.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage));
+    }
+});
+
+
+
+
+
+
 
 
