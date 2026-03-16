@@ -66,3 +66,8 @@ button:hover{
 .pagination button{
     margin: 0 10px;
 }
+.card.watched{
+    background-color: #1a2e1a;
+    border: 2px solid #4CAF50;
+    opacity: 0.7;
+}

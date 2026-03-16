@@ -49,13 +49,56 @@ function displayAnime(data) {
     animeGrid.innerHTML = "";
 
     data.forEach(anime => {
-        const card = `<div class="card">
+        const watchedClass = anime.watched ? "watched" : "";
+        const buttonText = anime.watched ? "Zhlédnuto ✓" : "Sledovat";
+        
+        const card = `<div class="card ${watchedClass}" data-id="${anime.id}">
             <img src="${anime.image}" alt="${anime.title}">
             <h3>${anime.title}</h3>
-            <p>${anime.description}</p>
+            <p class="anime-desc" style="display: none;">${anime.description}</p>
+            <button class="detail-btn">Details</button>
+            
             <button class="watch-btn">${anime.watched ? "Watched" : "Watch"}</button>
         </div>`;
         animeGrid.innerHTML += card;
+
+        detailsButtons = document.querySelectorAll('.detail-btn');
+
+        detailsButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+    
+        const card = event.target.closest('.card');
+        const description = card.querySelector('.anime-desc');
+
+        if (description.style.display === "none" || description.style.display === "") {
+            description.style.display = "block";
+        }
+        else {            
+            description.style.display = "none";
+        }
+        })
+        })
+
+        watchButtons = document.querySelectorAll('.watch-btn');
+
+        watchButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+        const card = event.target.closest('.card');
+        const animeId = parseInt(card.getAttribute('data-id'));
+        const anime = data.find(a => a.id === animeId);
+        anime.watched = !anime.watched;
+        
+        displayAnime(data.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage));
+        })
+        })
+
+
+
+
+
+
+
+
     })};
 
 
@@ -80,6 +123,8 @@ prevBtn.addEventListener('click', () => {
         displayAnime(data.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage));
     }
 });
+
+
 
 
 
