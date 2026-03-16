@@ -45,63 +45,52 @@ data = [
 
 const animeGrid = document.getElementById('anime-grid');
 
-function displayAnime(data) {
+function displayAnime(currentData) {
     animeGrid.innerHTML = "";
 
-    data.forEach(anime => {
-        const watchedClass = anime.watched ? "watched" : "";
-        const buttonText = anime.watched ? "Zhlédnuto ✓" : "Sledovat";
-        
-        const card = `<div class="card ${watchedClass}" data-id="${anime.id}">
-            <img src="${anime.image}" alt="${anime.title}">
-            <h3>${anime.title}</h3>
-            <p class="anime-desc" style="display: none;">${anime.description}</p>
-            <button class="detail-btn">Details</button>
-            
-            <button class="watch-btn">${anime.watched ? "Watched" : "Watch"}</button>
-        </div>`;
-        animeGrid.innerHTML += card;
-
-        detailsButtons = document.querySelectorAll('.detail-btn');
-
-        detailsButtons.forEach(button => {
-        button.addEventListener('click', (event) => {
     
-        const card = event.target.closest('.card');
-        const description = card.querySelector('.anime-desc');
-
-        if (description.style.display === "none" || description.style.display === "") {
-            description.style.display = "block";
-        }
-        else {            
-            description.style.display = "none";
-        }
-        })
-        })
-
-        watchButtons = document.querySelectorAll('.watch-btn');
-
-        watchButtons.forEach(button => {
-        button.addEventListener('click', (event) => {
-        const card = event.target.closest('.card');
-        const animeId = parseInt(card.getAttribute('data-id'));
-        const anime = data.find(a => a.id === animeId);
-        anime.watched = !anime.watched;
+    currentData.forEach(anime => {
+        const watchedClass = anime.watched ? "watched" : "";
+        const buttonText = anime.watched ? "Watched" : "Watch";
         
-        displayAnime(data.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage));
-        })
-        })
+        const card = `
+            <div class="card ${watchedClass}" data-id="${anime.id}">
+                <img src="${anime.image}" alt="${anime.title}">
+                <h3>${anime.title}</h3>
+                <p class="anime-desc" style="display: none;">${anime.description}</p>
+                <button class="detail-btn">Details</button>
+                <button class="watch-btn">${buttonText}</button>
+            </div>`;
+        animeGrid.innerHTML += card;
+    });
 
+    
+    const detailsButtons = document.querySelectorAll('.detail-btn');
+    detailsButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+            const card = event.target.closest('.card');
+            const description = card.querySelector('.anime-desc');
+            description.style.display = (description.style.display === "none" || description.style.display === "") ? "block" : "none";
+        });
+    });
 
+    const watchButtons = document.querySelectorAll('.watch-btn');
+    watchButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+            const card = event.target.closest('.card');
+            const animeId = parseInt(card.getAttribute('data-id'));
+            
+            
+            const anime = data.find(a => a.id === animeId);
+            anime.watched = !anime.watched;
+            
+            
+            displayAnime(data.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage));
+        });
+    });
+}
 
-
-
-
-
-
-    })};
-
-
+        
 let currentPage = 0;
 const itemsPerPage = 3;
 
@@ -124,7 +113,30 @@ prevBtn.addEventListener('click', () => {
     }
 });
 
+window.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight'){
+        if ((currentPage + 1) * itemsPerPage < data.length)
+        {
+            currentPage++;
+            displayAnime(data.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage));
+        }
+    }
+    else if (event.key === 'ArrowLeft'){
+        if (currentPage > 0){
+            currentPage--;
+            displayAnime(data.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage));
+        }
+    }
+})
 
+window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        const descriptions = document.querySelectorAll('.anime-desc');
+        descriptions.forEach(desc => {
+            desc.style.display = 'none';
+        })
+    }
+})
 
 
 
