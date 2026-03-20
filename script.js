@@ -8,7 +8,7 @@ data = [
     },
     {
         id: 2,
-        title: "ChainsawMan",
+        title: "Chainsaw Man",
         description: "A young man becomes a devil hunter after merging with a chainsaw devil.",
         image: "https://www.knihydobrovsky.cz/thumbs/book-detail/mod_eshop/produkty/412660110/3.jpg",
         watched: false
